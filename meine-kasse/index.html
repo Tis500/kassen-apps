@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0d3b2a">
+<meta name="apple-mobile-web-app-title" content="Meine Kasse">
+<title>Meine Kasse</title>
+<link rel="manifest" href="app.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="stylesheet" href="../start.css">
+</head>
+<body class="meine-kasse" data-app="meine-kasse">
+<main>
+<img src="icon-192.png" width="112" height="112" alt="">
+<h1>Meine Kasse</h1>
+<p>Deine eigenen Ausgaben</p>
+<form id="einr" hidden>
+<label for="link">Link zu deiner Kasse</label>
+<input id="link" type="text" inputmode="url" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="https://claude.ai/artifact/…">
+<button>Speichern</button>
+<p class="tipp">Der Link bleibt nur auf diesem Gerät.</p>
+</form>
+<p id="fehler" role="alert" hidden></p>
+<div id="fertig" hidden>
+<button id="inst" type="button" hidden>App installieren</button>
+<a id="auf" rel="noreferrer">Kasse öffnen</a>
+<button id="neu" type="button" class="klein">Link ändern</button>
+</div>
+<p id="tipp" class="tipp"></p>
+</main>
+<script src="../start.js"></script>
+</body>
+</html>
