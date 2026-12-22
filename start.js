@@ -10,10 +10,9 @@
   var link = '';
   try { link = lies(localStorage.getItem(KEY)); } catch (e) {}
   var app = navigator.standalone === true || matchMedia('(display-mode: standalone)').matches;
-  if (app && link) { $('tipp').textContent = 'Die Kasse wird geöffnet …'; location.replace(link); return; }
 
   var apple = /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
-  var frage = null;
+  var frage = null, start = 0;
   function zeige(einrichten) {
     $('einr').hidden = !einrichten; $('fertig').hidden = einrichten; $('fehler').hidden = true;
     if (link) $('auf').href = link; else $('auf').removeAttribute('href');
@@ -27,9 +26,11 @@
     try { localStorage.setItem(KEY, neu); } catch (x) { f.textContent = 'Der Link konnte nicht gespeichert werden. Bitte nicht im Inkognito-Modus öffnen.'; return; }
     link = neu; zeige(false);
   });
-  $('neu').addEventListener('click', function () { $('link').value = link; zeige(true); });
+  $('neu').addEventListener('click', function () { clearTimeout(start); $('link').value = link; zeige(true); });
   addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); frage = e; $('inst').hidden = false; });
   $('inst').addEventListener('click', function () { if (!frage) return; frage.prompt(); frage = null; $('inst').hidden = true; });
   addEventListener('appinstalled', function () { $('inst').hidden = true; $('tipp').textContent = 'Fertig. Die App liegt jetzt auf deinem Startbildschirm.'; });
   zeige(!link);
+  /* Als App: kurz warten, damit "Link ändern" erreichbar bleibt, dann zur Kasse. Knöpfe bleiben als Rückweg sichtbar. */
+  if (app && link) { $('tipp').textContent = 'Die Kasse wird geöffnet …'; start = setTimeout(function () { $('tipp').textContent = ''; location.replace(link); }, 1200); }
 })();
